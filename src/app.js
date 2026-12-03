@@ -1,20 +1,18 @@
-//?Configuracion del servidor
-
 import express from "express";
 import cors from "cors";
-import tareasRouter from "./service/TareasService.js";
+import tareasRouter from "./TareasService.js";
+import partidasRouter from "./adivinanzas/PartidasService.js";
 
 const app = express();
 
-// configuramos el puerto en el que se ejecutara
-app.use(cors({origin: "*"}));
-// para que pueda recibir datos en en json
+app.use(cors({ origin: "*" }));
 app.use(express.json());
 
-app.get("/", (req, res)=>{
+app.get("/", (req, res) => {
   res.send(`Hola mundo, desde mi servidor en express`);
 });
 
 app.use("/tareas", tareasRouter);
+app.use("/partidas", partidasRouter);
 
 export default app;
