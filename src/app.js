@@ -2,6 +2,7 @@ import express from "express";
 import cors from "cors";
 import tareasRouter from "./TareasService.js";
 import partidasRouter from "./adivinanzas/PartidasService.js";
+import inventarioRouter from "./inventario/InventarioService.js";
 
 const app = express();
 
@@ -14,5 +15,6 @@ app.get("/", (req, res) => {
 
 app.use("/tareas", tareasRouter);
 app.use("/partidas", partidasRouter);
+app.use("/inventario", inventarioRouter);
 
 export default app;
